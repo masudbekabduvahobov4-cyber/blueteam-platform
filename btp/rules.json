@@ -1,0 +1,10 @@
+[
+  {"name": "sql_injection", "field": "url", "severity": "high",
+   "pattern": "union\\s+select|'\\s*or\\s+'1'\\s*=\\s*'1"},
+  {"name": "xss", "field": "url", "severity": "medium",
+   "pattern": "<script|javascript:"},
+  {"name": "path_traversal", "field": "url", "severity": "high",
+   "pattern": "\\.\\./|/etc/passwd"},
+  {"name": "scanner", "field": "agent", "severity": "low",
+   "pattern": "sqlmap|nikto|nmap"}
+]
