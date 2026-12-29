@@ -4,6 +4,7 @@ from btp.engine import detect
 from btp.parsers import parse_ssh
 from btp.storage import save_alerts
 from btp.web import parse_web, detect_web
+from btp.notify import notify
 
 
 def main():
