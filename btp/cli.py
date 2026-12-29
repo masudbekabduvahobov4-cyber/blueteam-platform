@@ -2,6 +2,7 @@ import sys
 from datetime import datetime
 from btp.engine import detect
 from btp.parsers import parse_ssh
+from btp.storage import save_alerts
 from btp.web import parse_web, detect_web
 
 
@@ -17,7 +18,9 @@ def main():
             elif request := parse_web(line):
                 web.append(request)
     print(f"SSH: {len(ssh)}, web: {len(web)}")
-    for a in detect(ssh) + detect_web(web):
+    alerts = detect(ssh) + detect_web(web)
+    save_alerts(alerts)
+    for a in alerts:
         print(f"[{a.severity.upper()}] {a.rule} {a.ip} ({a.count} marta)")
 
 
