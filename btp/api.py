@@ -31,3 +31,10 @@ class Handler(BaseHTTPRequestHandler):
 if __name__ == "__main__":
     print("Dashboard: http://127.0.0.1:8000")
     ThreadingHTTPServer(("127.0.0.1", 8000), Handler).serve_forever()
+
+
+if __name__ == "__main__":
+    import os
+    host = os.getenv("API_HOST", "127.0.0.1")
+    print("Dashboard: http://127.0.0.1:8000")
+    ThreadingHTTPServer((host, 8000), Handler).serve_forever()
