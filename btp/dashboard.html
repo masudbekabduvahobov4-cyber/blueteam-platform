@@ -1,0 +1,45 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>Blue Team Dashboard</title>
+<style>
+  body{background:#0b0f17;color:#dbe4f0;font:15px system-ui;max-width:900px;margin:auto;padding:24px}
+  .cards{display:flex;gap:12px;flex-wrap:wrap}
+  .card{flex:1;background:#141b29;border-radius:10px;padding:16px;min-width:120px}
+  .card b{display:block;font-size:32px}
+  table{width:100%;border-collapse:collapse;margin-top:20px}
+  th,td{text-align:left;padding:9px;border-bottom:1px solid #253047}
+  .critical{color:#ff4d6d}.high{color:#ff9f43}.medium{color:#ffd93d}.low{color:#38f2a6}
+</style>
+<h1>Blue Team Dashboard</h1>
+<div class="cards" id="cards"></div>
+<table>
+  <thead><tr><th>Daraja</th><th>Qoida</th><th>IP</th><th>Soni</th></tr></thead>
+  <tbody id="rows"></tbody>
+</table>
+<script>
+function el(tag, text, cls) {
+  const e = document.createElement(tag);
+  e.textContent = text;
+  if (cls) e.className = cls;
+  return e;
+}
+
+async function load() {
+  const alerts = await (await fetch('/api/alerts')).json();
+  const cards = ['critical', 'high', 'medium', 'low'].map(level => {
+    const card = el('div', level, 'card ' + level);
+    card.append(el('b', alerts.filter(a => a.severity === level).length));
+    return card;
+  });
+  document.getElementById('cards').replaceChildren(...cards);
+  document.getElementById('rows').replaceChildren(...alerts.map(a => {
+    const tr = document.createElement('tr');
+    tr.append(el('td', a.severity, a.severity), el('td', a.rule),
+              el('td', a.ip), el('td', a.count));
+    return tr;
+  }));
+}
+
+load();
+setInterval(load, 3000);
+</script>
